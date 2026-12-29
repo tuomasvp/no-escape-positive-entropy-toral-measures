@@ -1,0 +1,779 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[top=24mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt,footskip=24pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={No Escape of Mass for Positive-Entropy Toral Measures via Primal and Dual Successive Minima},pdfauthor={Tuomas Peronvuo}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\II}{\mathrm I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cl}{\overline{Y}}
+\newcommand{\ol}{\overline}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\restr}{\,\big|\,}
+\newcommand{\nn}[1]{\left\lfloor b^n #1\right\rfloor}
+\newcommand{\pf}{\mathcal B}
+\newcommand{\q}[2]{[#1]_{#2}}
+\newcommand{\FO}{\mathsf F}
+\newcommand{\Ent}{h_{\rm j}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Lmad}{\mathbf{LMad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vp}{v_p}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Pp}{\mathbb P^1(\Qp)}
+\newcommand{\ZP}{\mathbb Z[1/p]}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Bdim}{\overline{\dim}_{\rm B}}
+\newcommand{\sL}{\mathrm{SL}_2}
+\newcommand{\sU}{\mathrm{U}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lam}{\lambda}
+\newcommand{\mb}{m_X}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\ssig}{\mathsf S}
+\newcommand{\nnorm}[1]{\left\|#1\right\|}
+\newcommand{\ds}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\hg}[1]{\max(1,|#1|)}
+\newcommand{\al}{\boldsymbol\alpha}
+\newcommand{\ttt}{\boldsymbol\theta}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\rd}[2]{\operatorname{dist}(#1,#2\Z)}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sm}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+
+\title[No Escape for Positive-Entropy Toral Measures]{No Escape of Mass for Positive-Entropy Toral Measures via Primal and Dual Successive Minima}
+\author{Tuomas Peronvuo}
+\address{Independent Researcher}
+\date{December 28, 2026}
+\subjclass[2020]{37A17, 11J13, 22E40}
+\keywords{Escape of mass, homogeneous dynamics, successive minima, hyperbolic toral automorphisms, Littlewood conjecture}
+
+\begin{document}
+
+\begin{abstract}
+Let $\mu$ be any compactly supported, flow-ergodic probability on $\SL_3(\R)/\SL_3(\Z)$ for $T_t=\diag(e^{-t},e^t,1)$ with positive entropy and $e_3\in L$ on $\operatorname{supp}\mu$, and let $\nu_R=R^{-1}\int_0^R(B_s)_*\mu\,ds$ for $B_s=\diag(e^{-s},1,e^s)$. Without assuming any uniform lower bound on the second successive minimum $\lambda_2$, we prove that $\lim_{u\downarrow0}\sup_{R>0}\nu_R\{\lambda_1<u,\,\lambda_2\ge\kappa\}=0$ for every $\kappa>0$, so all escaping mass is detected by $\lambda_2$. Applying this comparison to both primal and dual lattices excludes escape of mass for every positive-entropy ergodic measure of a hyperbolic toral automorphism in $\SL_2(\Z)$---yielding convergence to Haar probability via Shi's classification (\arx{1103.1244}, version~5, Theorem~1.3 and Remark~1.5), almost-sure pointwise tightness along individual diagonal rays, and the Einsiedler--Fishman--Shapira all-shifts Littlewood conclusions.
+\end{abstract}
+
+\maketitle
+
+\section*{Main Results}
+Assuming Shi's classification of possible limits, Theorem~\ref{torus}
+gives convergence to Haar probability for averages arising from
+every hyperbolic toral automorphism in $\SL_2(\Z)$ and every
+ergodic invariant probability of positive entropy. The first step
+is a comparison that allows escape, but detects it with two
+independent short vectors. The second applies this comparison to
+dual lattices to exclude escape in the toral setting.
+
+\medskip
+\noindent Let $X=\SL_3(\R)/\SL_3(\Z)$, with points written as lattices $L$.
+Use successive minima $\lambda_i$ of the maximum norm, and set
+\[
+ T_t=\diag(e^{-t},e^t,1),\qquad B_s=\diag(e^{-s},1,e^s).
+\]
+Let $\mu$ be a probability invariant and ergodic under the real
+$T$ flow, with compact support $K$, $h_\mu(T_1)>0$, and $e_3\in L$
+for every $L\in K$. Write $\nu_R=R^{-1}\int_0^R(B_s)_*\mu\,ds$.
+
+\begin{theorem}\label{main}
+For every $\kappa>0$,
+\[
+ \lim_{u\downarrow0}\sup_{R>0}
+   \nu_R\{\lambda_1<u,\ \lambda_2\ge\kappa\}=0 .
+\]
+In particular, for any sequence $R_i$ along which $\nu_{R_i}$
+converges vaguely to $\nu$,
+\[
+ 1-\nu(X)=\lim_{u\downarrow0}\liminf_i\nu_{R_i}\{\lambda_2<u\}
+         =\lim_{u\downarrow0}\limsup_i\nu_{R_i}\{\lambda_2<u\}.
+\]
+\end{theorem}
+
+\noindent\textbf{Scope.}
+The theorem assumes no uniform lower bound on the second minimum.
+It says that mass escaping in the averages cannot be accounted for
+by a single short direction while the second minimum stays bounded
+below. When $\lambda_2(B_s L)\ge\delta>0$ on $K$ for $s\ge0$,
+it gives the tightness needed for the divisibility argument. A
+bound at every time $s$ for these more general measures is not
+asserted.
+
+
+\section{An expanding coordinate selected by entropy}
+We first record a conditional estimate. Use a time $\tau\in(0,1)$
+such that $F=T_\tau$ is ergodic and admits a finite partition
+$P_0$ of positive entropy. Indeed the exceptional nonergodic times
+are countable, by the flow eigenfrequency criterion. A nonconstant
+mean-zero function invariant at time $\tau$ gives a nonzero
+eigenfrequency in $(2\pi/\tau)\Z$ by Fourier decomposition over
+one period. Distinct eigenfrequencies are orthogonal. Also if
+$h_\mu(T_1,P_0)=h>0$, then for sufficiently small $\tau$,
+\[
+        \sup_{0\le r\le\tau}H_\mu(T_{-r}P_0\mid P_0)<h/2
+\]
+by continuity in measure. Predict the time-$i$ symbol from that at
+$\tau\lfloor i/\tau\rfloor$. The chain rule gives
+$h_\mu(F,P_0)\ge\tau h/2$.
+
+Put $u(x,y)=I+xE_{21}+yE_{31}$. We can refine $P_0$ to a finite
+partition $P$ so that on a conull set, two points $M,M'$ in the same
+atom of the past $\xi=\bigvee_{j\ge0}F^j P$ satisfy
+\begin{equation}\label{shear}
+        M'=u(x,y)M,\qquad |x|,|y|\le1 .
+\end{equation}
+To see this take mesh small on $K$. Relative motions $g$ between
+points in a common cell are then small enough for both one-step
+conjugates to lie inside a uniform injectivity neighborhood. The
+past forces all $F^{-j}gF^j$ to be small by induction. Moreover
+$ge_3=e_3$ because $ge_3$ and $e_3$ belong to $M'$ and the shortest
+vector is uniformly bounded below. Thus $g_{12}=g_{32}=0$, and
+$g=u(x,y)T_b$ with arbitrarily small parameters.
+
+Refine by the two open time halves of one local flow box centered
+at a support point, and their complement. Take $|b|$ smaller than
+a quarter of its time radius. Almost every negative $F$-orbit
+accumulates at every support point. If $b\ne0$, approach the
+box center translated by $-b/2$. The paired orbit then approaches
+the center translated by $b/2$, contradicting equality of the past.
+
+
+\section{A bound for events thin in one coordinate}
+Sample a pair from the same past by conditional independence.
+The two points differ with positive probability since
+$H_\mu(F^{-1}P\mid\xi)=h_\mu(F,P)>0$. If $y$ in~\eqref{shear}
+is nonzero with positive probability, set $D=y$, $\beta=1$.
+Otherwise take $D=x$, $\beta=2$ and restrict to a conull set where
+$y=0$ for all pairs with the same past. Indeed two typical points
+in the same fiber each agree in this coordinate with almost every
+third point of that fiber. Subtraction is legitimate by choosing
+small charts. In either case there exist $\rho>0$, $0<q<1$ and
+a set $G$ of measure $p>0$ where
+\[
+           \mu_M^\xi\{M':|D(M,M')|<\rho\}\le q ,
+\]
+using the conditional laws given the past. This follows by taking
+$\rho$ small and then $q$ near one.
+
+Intersect the conull sets over all integer $F$-iterates. Local
+shears add on each fiber, so differences in $D$ obey the triangle
+inequality. Suppose a measurable $E$ on this set has $D$-diameter at most $C e^{-cn}$ within each
+past fiber for fixed $C,c>0$. Put $N=\lfloor cn/(2\beta\tau)\rfloor$.
+For a fixed integer $m$ large enough and all large $n$ we claim
+\begin{equation}\label{thin}
+ \mu\left(E\cap\left\{\sum_{i=0}^{N-1}1_G(F^i M)\ge pN/2\right\}\right)
+              \le m q^{pN/(2m)}.
+\end{equation}
+Write $\xi_i=F^{-i}\xi$, $S_i=\{\EE(1_E\mid\xi_i)>0\}$ and
+$p_i=\EE(1_{S_{i+m}}\mid\xi_i)$. On a common $\xi_i$ fiber
+the coordinate at time $i$ is multiplied by $e^{\beta\tau i}$,
+by uniqueness at every intermediate step. At time $i<N$ the
+$E$ portion thus has diameter $<\rho/2$. Each $\xi_{i+m}$ child
+has diameter $\le e^{-m\beta\tau}<\rho/2$ at that time.
+On $E\cap F^{-i}G$ this gives $p_i\le q$ almost surely. Indeed
+the finitely many children of positive conditional $E$ mass lie
+inside the $\rho$ interval around the current point. Conditional
+laws transport under $F^i$ by invariance.
+
+
+In each residue class of $i\bmod m$, the product of
+$1_{S_{i+m}}/p_i$ over $0\le i<N$ has expectation at most one by
+successive conditioning, assigning zero to $0/0$. On $E$ all
+numerators are one and denominators positive almost surely.
+At least one class in~\eqref{thin} has $pN/(2m)$ or more factors
+at least $1/q$. Markov's inequality and a union bound prove the claim.
+
+\section{A short vector at an earlier time}
+Fix $0<d<1/4$ and $\eta>0$ smaller than the minimum of $\lambda_1$
+on $K$. For any primitive vector $(X,Y,Z)\in B_s L$ of norm
+$<\eta$, $s\ge0$, necessarily $e^s|X|\ge\eta$ by applying $B_{-s}$.
+Thus $0<j=\log(\eta/|X|)\le s$. For an integer $n\ge1$ put
+\[
+           a=n/3,\qquad h_n=\eta e^{-(1-d)a}.
+\]
+Let $H_{s,n}$ consist of lattices $L\in K$ with such a vector,
+$n\le j<n+1$, and
+\begin{equation}\label{two}
+          \lambda_2(B_{s-a}T_{-a}L)\ge4h_n .
+\end{equation}
+At this earlier time the candidate is $(e^{2a}X,e^{-a}Y,e^{-a}Z)$
+of norm at most $\eta e^{-a}$. No uniqueness was needed at time $s$.
+
+Use the coordinate chosen above and write
+\[
+ b_n=\left\lfloor\frac{n+da}{\beta\tau}\right\rfloor,\quad
+ u_s=\begin{cases}2s & D=y,\\ s/2 & D=x,\end{cases}
+ \quad r=u_s-\tau b_n.
+\]
+We apply~\eqref{thin} to $E=T_r H_{s,n}$. Two points of $E$ with
+a common past are related by $u(x,y)$ and their earlier lattices
+are obtained by acting with
+\[
+    Q=B_{s-a}T_{-a-r}=\diag(e^{-s+2a+r},e^{-a-r},e^{s-a}).
+\]
+Consequently the shear $Qu(x,y)Q^{-1}$ applied to the earlier
+candidate has displacement coefficients of magnitudes
+\[
+        K_x=|X| e^{s-a-2r},\qquad K_y=|X| e^{2s-a-r}.
+\]
+
+
+The active coefficient is
+\[
+ K_D=\eta e^{-j-a+\beta\tau b_n},\qquad
+              e^{-1-\beta\tau}h_n\le K_D\le h_n .
+\]
+When $D=y$ the other coefficient has ratio
+$K_x/K_y=e^{-3s+\tau b_n}\le1$ as $n\le s$. When $D=x$ the other
+shear is zero. Transport one candidate by the inverse shear to the
+other lattice. Its norm is at most $2h_n$. Thus~\eqref{two} forces
+the two primitive vectors there to agree up to sign. Comparing the
+active components, each initially bounded by $\eta e^{-a}$,
+gives
+\[
+              |D|\le2 e^{1+\beta\tau}e^{-(d/3)n}.
+\]
+This is the diameter estimate needed in~\eqref{thin}.
+
+\paragraph{Summing without an ergodic rate.}
+Take $c=d/3$ and $N_n=\lfloor cn/(2\beta\tau)\rfloor$.
+Then $N_n/b_n\to d/(2(3+d))$. The backward ergodic theorem gives
+\[
+        N_n^{-1}\sum_{i<N_n,\ i\ge0} 1_G(F^{-b_n+i}M)\to p
+\]
+almost everywhere, by subtracting two backward partial sums.
+Let $Z_J$ be where one such average for $n\ge J$ is below $p/2$.
+Then $\mu(Z_J)\to0$. For fixed $s$ all these tests start from the
+same point $M=T_{u_s}L$, since $T_r L=F^{-b_n}M$. By invariance
+and~\eqref{thin},
+\begin{equation}\label{err}
+ \epsilon_J:=\sup_{s\ge0}\mu\left(\bigcup_{n\ge J} H_{s,n}\right)
+   \le \mu(Z_J)+\sum_{n\ge J}m q^{pN_n/(2m)}\to0 .
+\end{equation}
+This use of a common backward trajectory avoids summing separate
+exceptional probabilities from the ergodic theorem. All estimates
+in this step keep $d$ fixed.
+
+\section{Returning to the original trajectory}
+Put $P_t=B_t T_t=\diag(e^{-2t},e^t,e^t)$. By invariance we may
+substitute $L=T_s L_0$ in the integral at each $s$. Both lattices
+in the comparison now lie on the same trajectory, at $P_s L_0$
+and $P_{s-a}L_0$ respectively.
+
+
+Suppose $\lambda_1(P_sL_0)<\eta e^{-J}$ and $T_s L_0$ lies
+outside the union in~\eqref{err}. A shortest vector gives
+$n=\lfloor j\rfloor\ge J$ and $\lambda_2(P_{s-a}L_0)<4h_n$.
+Since $\norm{P_t}=e^t$ for $t\ge0$, we have
+\[
+ \lambda_2(P_tL_0)<v_J:=4\eta e^{-dJ/3}
+                \quad(s-a\le t\le s-2da).
+\]
+Here $s\ge n=3a$. Thus on $[0,R]$ the indicator
+$f(t)=1_{\{\lambda_2(P_tL_0)<v_J\}}$ has average at least $1-2d$
+over $[s-a,s]$. Let $O$ be the set where some interval ending
+at the given time has average $>\alpha=1-3d$.
+
+The one-sided maximal estimate with constant one is elementary.
+Put $G(t)=\int_0^t(f-\alpha)$ and $m(t)=\min_{0\le u\le t}G(u)$.
+Then $O=\{G>m\}$. On each component $m$ is constant and $G$
+ends at or above its starting value, including any component ending
+at $R$. Hence $\alpha |O|\le\int_O f$ and
+\[
+       |O\cap\{f=0\}|\le(\alpha^{-1}-1)\int_0^R f.
+\]
+Integrating in $L_0$ and dividing by $R$ yields
+\[
+ \nu_R\{\lambda_1<\eta e^{-J},\ \lambda_2\ge v_J\}
+ \le\epsilon_J+\frac{3d}{1-3d}\nu_R\{\lambda_2<v_J\}.
+\]
+For fixed $\kappa>0$ we eventually have $v_J<\kappa$. Let $J$
+tend to infinity first, then $d$ decrease to zero. This proves
+the uniform joint-tail assertion.
+
+For the escape formula, the sets $\{\lambda_1\ge u\}$ are compact
+by Mahler's criterion. Along continuity levels $u$ for the vague
+limit, their masses converge. Exhaustion gives the escape formula
+for $\lambda_1$. Use $\lambda_1\le\lambda_2$ for the upper bound
+on mass where $\lambda_2$ is small, and the joint-tail assertion
+for the reverse bound at each fixed $\kappa$, then send $\kappa$
+to zero.\hfill$\square$
+
+
+\section{A dual argument that prevents escape}
+Call the $y$ coordinate active if in the past partition constructed
+in Section~1 the shear in position $(3,1)$ is nonzero with positive
+conditional-pair probability. We need this for just one admissible
+choice of that partition and time.
+
+\begin{theorem}\label{dual}
+Under the assumptions of Theorem~\ref{main}, if $y$ is active then
+the entire family $\{\nu_R:R>0\}$ is tight.
+\end{theorem}
+\begin{proof}
+Write $L^*$ for the dual lattice. First observe that
+\begin{equation}\label{joint}
+ \lim_{u\downarrow0}\sup_R\nu_R\{L:\lambda_2(L^*)<u\}=0 .
+\end{equation}
+Indeed two independent dual vectors of norm $<u$ have a cross
+product in $L$ of norm $<2u^2$ by unimodularity. Also every vector
+in $L$ shorter than $1/(3u)$ annihilates both, by integrality, so
+$\lambda_2(L)\ge1/(3u)$. Apply Theorem~\ref{main}.
+It remains to exclude \emph{one} short dual direction. This step
+uses a different earlier time from the primal argument.
+
+Take $\eta<1$ below the uniform dual first minimum on $K$.
+For $(X,Y,Z)\in(B_s L)^*$ primitive of norm $<\eta$, its original
+vector is $(e^{-s}X,Y,e^s Z)\in L^*$. Hence $|e^s Z|\ge\eta$
+and $0<j=\log(\eta/|Z|)\le s$. Let $n\le j<n+1$ and put
+\[
+ a=n/2,\quad h_n=\eta e^{-a/4},\quad
+ L'=B_{s-a}T_{a/2}L .
+\]
+The dual candidate at $L'$ is
+$(e^{-a/2}X,e^{-a/2}Y,e^a Z)$ and has norm at most
+$\eta e^{-a/2}$. Let $H^*_{s,n}$ denote the event that there
+is a candidate as above in this bin and $\lambda_2((L')^*)\ge4h_n$.
+Write
+\[
+ b_n=\left\lfloor(n+a/4)/\tau\right\rfloor,\qquad
+ r=2s-\tau b_n,\qquad Q=B_{s-a}T_{a/2-r}.
+\]
+
+
+For a pair in $T_r H^*_{s,n}$ with common past, the earlier
+primal lattices are related by
+\[
+ Q u(x,y)Q^{-1}=u(x e^{s-2r},y e^{2s-3a/2-r}).
+\]
+On dual vectors, the inverse transpose changes only the first
+coordinate. The two coefficients in that change satisfy
+\begin{align*}
+ K_x &\le\eta e^{s-2r-a/2}\le\eta e^{-n},\\
+ K_y &= |Z|e^{2s-a/2-r}=\eta e^{-j-a/2+\tau b_n}
+                      \in [e^{-1-\tau}h_n,h_n].
+\end{align*}
+The upper bound on $K_x$ uses $s\ge n$. After inverse transport
+a candidate has norm $\le3h_n$, so primitivity and the second
+minimum identify the two candidates up to sign. Comparing first
+coordinates gives
+\[
+             |y|\le 3e^{1+\tau} e^{-a/4}.
+\]
+Apply~\eqref{thin} with $\beta=1$ and $c=1/8$. The backward
+argument of~\eqref{err} applies unchanged since $N_n/b_n\to1/18$
+and $T_r L=F^{-b_n}T_{2s}L$. Consequently
+\[
+       \sup_s\mu\left(\bigcup_{n\ge J} H^*_{s,n}\right)\to0 .
+\]
+
+This time write $D_t=B_t T_{-t/2}=\diag(e^{-t/2},e^{-t/2},e^t)$
+and substitute $L=T_{-s/2}L_0$. The two frames are $D_s L_0$
+and $D_{s-a}L_0$. If $\lambda_1((D_sL_0)^*)<\eta e^{-J}$
+outside the exceptional union, the earlier dual second minimum is
+$<4h_n$ for some $n\ge J$. For the next $a/8$ units of time
+it stays below $4\eta e^{-a/8}\le4\eta e^{-J/16}$ by the norm
+bound on the dual flow. Thus on $[s-a,s]$ the fraction of times
+with this small dual second minimum is at least $1/8$.
+
+The same one-sided maximal inequality with threshold $1/9$, together
+with~\eqref{joint}, gives uniformly vanishing dual first-minimum
+tails. Mahler compactness and continuity of duality prove tightness.
+\end{proof}
+
+
+\section{Positive entropy for a toral automorphism}
+For a row vector $v\in\R^2/\Z^2$ put
+$U_v=\sm{I_2}{0}{-v}{1}$. Write $m_X$ for Haar probability.
+\begin{theorem}\label{torus}
+Let $\gamma\in\SL_2(\Z)$ be hyperbolic, and let $\lambda$ be
+ergodic and invariant under $v\mapsto v\gamma$ with positive
+entropy. Put $\sigma=(v\mapsto U_v\Z^3)_*\lambda$. Then
+\[
+  \frac1R\int_0^R (D_s)_*\sigma\,ds\ \longrightarrow\ m_X
+                         \qquad(R\to\infty).
+\]
+\end{theorem}
+\begin{proof}
+First suppose the eigenvalues are positive. Choose $g\in\SL_2(\R)$
+and $h>0$ with $\diag(e^{-h},e^h)g=g\gamma^{-1}$. Set
+$G_0=\diag(g,1)$, $\sigma_0=(G_0)_*\sigma$. Direct multiplication
+gives
+\[
+ T_h G_0 U_v\Z^3=G_0 U_{v\gamma}\Z^3 .
+\]
+The parametrization is injective on the torus. Thus $\sigma_0$
+is ergodic for $T_h$ with positive entropy. Average it over
+$T_t$, $0\le t\le h$, to get a flow-ergodic probability $\mu$
+with compact support consisting of lattices containing $e_3$.
+Indeed it is a factor of the constant-height suspension. All the
+translates are $T_h$-invariant with the same positive entropy,
+so the ergodic decomposition formula gives $h_\mu(T_h)>0$, and $h_\mu(T_1)>0$ by time
+scaling (or predict at step $1/N$ for large $N$ as in Section~1 and use the integer power rule).
+
+The first two coordinate projection of every such lattice lies
+on the compact periodic orbit
+$\diag(e^{-t},e^t)g\Z^2$. Two lattices as in~\eqref{shear} have
+projected orbits approaching each other in negative time. At times $-jh$ for integers $j$, both projections are fixed.
+Thus the two projections coincide.
+The small shear of size $x$ on the projection must therefore be
+trivial by uniform local injectivity. Choose the partition fine
+enough for this conclusion. Positive entropy now forces $y$ active.
+
+
+Theorem~\ref{dual} applies. By $T$-invariance the averages of
+$\mu$ under $D_s$ are exactly $\nu_R$. They are averages, over
+$0\le t\le h$, of translates by $T_t G_0$ of the measures in the
+statement, since these diagonal-block transformations commute with
+$D_s$. Thus the latter measures are tight too. Indeed a compact set
+capturing $1-\epsilon$ of $\nu_R$ pulls back under this compact family
+to a compact union capturing at least as much of the original average.
+
+If the eigenvalues are negative, decompose $\lambda$ for $\gamma^2$.
+There are at most two ergodic components, permuted transitively
+by $\gamma$, by original ergodicity. Equivalently the fixed space
+of the squared Koopman operator consists of the $+1$ and $-1$
+eigenspaces, each of dimension at most one. All components have
+positive entropy by the power formula and the conjugacy between
+components. Apply the preceding tightness proof to each.
+
+Finally use Shi~\cite[Theorem 1.3]{Shi}. Inversion identifies our
+space with the right-action quotient and takes $U_v$ to the lower
+unipotent with row $v$. The corresponding right flow is
+$D_s^{-1}=\diag(e^{s/2},e^{s/2},e^{-s})$. Thus every vague
+subsequential limit is a scalar multiple of Haar probability.
+Tightness makes the scalar one, proving the theorem.
+\end{proof}
+
+\paragraph{Relation to the published question.}
+Shi's Theorem~1.4 uses an entropy fraction exceeding $2/3$ for
+its Dirichlet consequence. Remark~1.5 of the cited version asks
+whether any nonzero limiting mass is assured below that threshold.
+The argument above supplies full mass at every positive entropy.
+Only the final identification uses Shi's classification of possible
+limits. The compactness and comparison proofs preceding it are
+independent of that classification.
+
+
+\section{An almost-sure consequence}
+\begin{corollary}
+Under Theorem~\ref{torus}, for $\lambda$-almost every $v$ a
+subsequence of empirical probabilities for $D_s U_v\Z^3$ converges
+to $m_X$. In particular the forward orbit visits every open set
+at arbitrarily large times. Dirichlet's theorem admits no fixed
+factor improvement for these $v$, for either a linear form or
+simultaneous approximation in the maximum norm.
+\end{corollary}
+\begin{proof}
+On the one-point compactification, take distributions of the random
+empirical probabilities. Any limit is supported on invariant
+probabilities by the interval endpoint bound applied to a countable
+dense family of continuous functions and rational times. Its
+barycenter is $m_X$ by Theorem~\ref{torus}. This is an extreme
+invariant probability by ergodicity of the unbounded diagonal flow
+(Howe--Moore~\cite{HM}). Thus the limit distribution is a point mass.
+Convergence in probability gives almost sure convergence along a
+deterministic subsequence, which implies the visit assertion.
+
+Near $\Z^3$ both the primal and dual first minima exceed any
+prescribed $\theta<1$. A linear-form improvement $|q|\le H$,
+$|v q-p|\le c H^{-2}$ for every large $H$, $0<c<1$, gives a
+primal vector of norm at most $c^{1/3}$ at every large time by
+taking $H=c^{1/3}e^{s/2}$. The simultaneous improvement
+$|q|\le H$, $|qv-p|\le c H^{-1/2}$ similarly gives a dual vector
+of norm at most $c^{2/3}$ by taking $H=c^{2/3}e^s$.
+In both cases denominators are nonzero. This contradicts the visits.
+\end{proof}
+\noindent For a boundary example take the point mass at zero on the
+torus. Its entropy is zero and $D_s\Z^3$ diverges with two short
+vectors. Even for positive entropy the corollary asserts only a
+subsequence for almost every individual orbit.
+
+
+\section{Discrete sampling and restrictions}
+There is a useful strengthening of the conclusion for measures.
+For every fixed $b>0$, $t_0\in\R$ and every probability $\sigma'$
+absolutely continuous with respect to the initial measure $\sigma$
+of Theorem~\ref{torus},
+\begin{equation}
+ \frac1N\sum_{k=0}^{N-1}(D_{kb+t_0})_*\sigma'\longrightarrow m_X .
+\end{equation}
+In particular the initial toral measure may be restricted to an
+arbitrary positive-measure subset and normalized.
+
+First use $\sigma$ and $t_0=0$. On the one-point compactification
+any subsequential limit $\omega$ of these discrete averages is
+$D_b$-invariant. Its translates over $[0,b]$ have barycenter $m_X$
+by Theorem~\ref{torus}, since the corresponding finite averages
+fill exactly $[0,Nb]$. Haar probability is ergodic for $D_b$ by
+Howe--Moore, hence extreme among invariant probabilities. Thus
+almost every translate of $\omega$ is Haar, and $\omega=m_X$.
+
+If $\sigma'\le C\sigma$, every limit from $\sigma'$ is invariant
+and dominated by $C m_X$, hence Haar by ergodicity. Approximation
+in total variation by normalized bounded densities gives the
+general assertion. A fixed initial time shift simply translates
+the limit. Neither the discrete conclusion nor the continuous
+one requires a common rate of convergence in $\lambda$ or $b$.
+
+\paragraph{Limit of the argument.}
+Activity of the fiber coordinate in Theorem~\ref{dual} is substantive.
+For a compact invariant family of planar lattices embedded as
+$\Lambda\oplus\Z e_3$, the flow $D_s$ contracts the whole plane.
+Then $\lambda_2\to0$ uniformly by compactness, consistent with
+Theorem~\ref{main}. On a single periodic projected orbit the
+positive entropy must instead come from the fiber.
+
+
+
+\section{Tightness for individual orbits}
+The preceding convergence of averaged measures leaves open the
+possibility that a typical orbit loses mass on exceptional sequences
+of time horizons. We can rule out this loss separately.
+
+\begin{theorem}\label{pointwise}
+Under the hypotheses of Theorem~\ref{torus}, for $\lambda$-almost
+every $v$ the family
+\[
+             \frac1R\int_0^R\delta_{D_s U_v\Z^3}\,ds,\qquad R\ge1,
+\]
+is tight. This also holds for empirical measures sampled at any
+fixed positive step. All vague accumulation points have mass one.
+\end{theorem}
+
+\paragraph{Strategy.}
+Work first with a typical point of the suspension law $\mu$. For
+both $T$ and its reversal, the periodic projection in Section~6
+forces the $y$ coordinate to be active and the horizontal shear
+$x$ to vanish on the chosen past fibers. In the reversed argument
+exchange the first two axes (using a signed permutation preserving
+$e_3$). The flow $D_s$ is unchanged. Choose the same sufficiently
+small ergodic step $\tau$ for both orientations. Use the grid
+\[
+                 s=k\Delta,\qquad \Delta=2\tau/3.
+\]
+We need two changes to the earlier proof. The primal and dual
+comparisons must now run on the very same trajectory. Also, the
+thin-event estimate must bound upper time densities along that
+trajectory.
+
+\paragraph{Primal comparison on this grid.}
+At $D_s L_0=B_s L$ put $L=T_{-s/2} L_0$. For a short primitive
+vector $(X,Y,Z)$, choose the orientation with $|X|\ge|Y|$.
+The bound $j=\log(\eta/|X|)\le s$ applies as before. Use
+\[
+ n=\lfloor j\rfloor,\quad a=n/2,\quad h_n=\eta e^{-(1-d)a},
+ \quad b_n=\lfloor(n+da)/\tau\rfloor,\quad r=2s-\tau b_n .
+\]
+In this section $0<d<1/4$ is fixed. The same candidate at
+$D_{s-a}L_0=B_{s-a}T_{a/2}L$ has norm at most $\eta e^{-a}$,
+since it equals $(e^{a/2}X,e^{a/2}Y,e^{-a}Z)$.
+
+
+Let $H_{s,n}$ now denote the event on $L$ with this candidate,
+the stated orientation, and earlier primal second minimum
+$\ge4h_n$. For $E=T_r H_{s,n}$ the earlier comparison matrix is
+$Q=B_{s-a}T_{a/2-r}$. Only the shear $y$ occurs. Its displacement
+coefficient is
+\[
+    |X| e^{2s-a-r}=\eta e^{-j-a+\tau b_n}
+                              \in[e^{-1-\tau}h_n,h_n].
+\]
+The two earlier primitive vectors therefore agree up to sign after
+transport, giving $y$-diameter $O(e^{-da})$ on each past fiber.
+For the dual case take exactly $H^*_{s,n}$ and the parameters of
+Section~5. Its $y$-diameter after translation is $O(e^{-n/8})$.
+In all three tests (two primal orientations and one dual), the
+translated event $E_{k,n}$ is now tested at
+\[
+                    T_r L=F^{k-b_n}L_0 .
+\]
+This alignment uses $3s/2=k\tau$ and is why we chose this grid.
+
+\section{From conditional probabilities to time densities}
+Use the constants $c,C$ for the relevant diameter bound, the
+partitions of Section~2 and $N_n=\lfloor cn/(2\tau)\rfloor$.
+For each fixed $k,n$ the proof of~\eqref{thin} actually gives
+a random variable $0\le W_{k,n}\le1$ which dominates membership
+in $E_{k,n}$ when the required number of visits to $G$ occurs.
+It is measurable with respect to $\xi_{N_n+m}$, and
+\begin{equation}\label{cond}
+ \EE(W_{k,n}\mid\xi_0)\le m q^{pN_n/(2m)}=:a_n .
+\end{equation}
+Indeed use the sum of the $m$ products in that proof, multiplied
+by $q^{pN_n/(2m)}$ and capped at one. Successive conditioning
+bounds each product even conditionally on $\xi_0$.
+
+For each test the ratio $N_n/b_n$ tends to a strictly positive
+number below one. Thus as in~\eqref{err} the set $Z_J$ where
+some backward block for $n\ge J$ fails the visit test has mass
+tending to zero. Along the orbit this exception is contained in
+$\{F^kL_0\in Z_J\}$, with frequency $\mu(Z_J)$ almost surely.
+
+
+Put $V_{k,n}=W_{k,n}\circ F^{k-b_n}$. Set it to zero for $n>k\Delta$ where the event is empty.
+Subtract $\EE(V_{k,n}\mid\xi_{k-b_n})$ to obtain $Y_{k,n}$.
+Here $\xi_i=F^{-i}\xi$ for all integer $i$. By~\eqref{cond} the
+term subtracted is at most $a_n$. Since $0\le V_{k,n}\le1$,
+$\EE Y_{k,n}^2\le a_n$ as well.
+
+At each fixed $n$, terms $Y_{k,n}$ are orthogonal whenever their
+$k$ indices differ by more than $N_n+m$, by nestedness of the
+filtration and measurability at $k-b_n+N_n+m$. Thus
+\[
+  \left\|\sum_{k\le K}\sum_{n\ge J}Y_{k,n}\right\|_{L^2}
+   \le \sum_{n\ge J}\sqrt{K(2N_n+2m+1)a_n}=O(\sqrt K).
+\]
+Here $k$ starts at one, and the sum converges by exponential
+decay. Chebyshev and Borel--Cantelli on dyadic horizons show that
+the centered sum is $o(K)$ almost surely. Monotonicity between dyadic horizons gives
+\[
+ \limsup_{K\to\infty}\frac1K\sum_{k=1}^K
+       1_{\{\text{some test event at } k,\ n\ge J\}}
+       \le \mu(Z_J)+2\sum_{n\ge J}a_n
+\]
+for each of the three tests separately. The left side refers to
+membership of $F^{k-b_n}L_0$ in $E_{k,n}$ for some $n\ge J$.
+The right side tends to zero. All these conclusions may be imposed
+simultaneously for countably many $J$ and a sequence $d\downarrow0$.
+
+\section{Completing the pathwise argument}
+On this same grid a primal first minimum below $\eta e^{-J}$
+outside the exceptional times forces second minimum $<4h_n$ at
+$s-a$. The forward norm of $D_t$ is $e^t$ for $t\ge0$. Hence
+on $[s-a,s-2da]$ the second minimum is below
+$4\eta e^{-dJ/2}$. Among the last $\lfloor a/\Delta\rfloor+1$
+samples ending at $s$, the fraction is at least
+$1-2d-O(\Delta/a)>1-3d$ for large $J$.
+
+
+
+The discrete version of Section~4 follows by taking partial sums
+in place of integrals and comparing to their running minima.
+It bounds the upper time density of the deep first-minimum event
+with second minimum above any fixed positive cutoff by
+$3d/(1-3d)$ plus a term tending to zero with $J$. Letting $d$
+decrease gives the joint-tail conclusion along the orbit.
+
+The cross product argument of Section~5 now gives vanishing upper
+densities for small dual second minima as the cutoff decreases.
+Outside the dual test exceptions, small dual first minimum forces
+small dual second minimum on the first eighth of the preceding
+interval of length $a$. The grid fraction exceeds $1/9$ for large
+$J$. Another application of the discrete maximal inequality gives
+vanishing upper densities for small dual first minima. By Mahler
+and duality the empirical probabilities are tight on this grid.
+Finite initial horizons cause no problem.
+
+Between grid times all lattices belong to translates by the compact
+family $D_{[0,\Delta]}$. Thus tightness holds for continuous
+averages. Conversely a compact set capturing all but a small
+fraction of continuous times, enlarged by $D_{[-b,0]}$, captures
+the same fraction of the corresponding left endpoints at any step
+$b>0$, by comparing each interval with its endpoint.
+
+Finally for almost every toral parameter $v$, almost every
+suspension phase $t$ gives the property for $T_t G_0 U_v\Z^3$
+by Fubini. Translate back by the commuting fixed matrix
+$(T_tG_0)^{-1}$. This proves Theorem~\ref{pointwise}, using the
+same square reduction for negative eigenvalues.\hfill$\square$
+
+\paragraph{What remains.}
+The argument rules out loss of mass on individual subsequences.
+Identifying every individual limit as Haar is stronger. Shi's
+classification as used in Section~6 applies to the averages of
+the source law, and no such identification for an arbitrary
+individual subsequence is used here.
+
+
+\section{All shifts in the Littlewood products}
+Theorem~\ref{torus} supplies the no-escape hypothesis of
+Einsiedler, Fishman and Shapira~\cite[Theorem 1.8]{EFS} for the
+two-dimensional hyperbolic toral case. Their upper-column convention
+is obtained by inverse transpose followed by conjugation by
+$\diag(-1,-1,1)$. The row $-v$ becomes the column $-v^t$
+and $D_s$ becomes $\diag(e^{s/2},e^{s/2},e^{-s})$.
+These transformations preserve Haar probability and compactness. Acting on columns instead of
+rows replaces the toral automorphism by its transpose. The
+positive-dimension condition follows from positive entropy in this
+setting~\cite[Remark 1.4]{EFS}.
+
+Consequently, by their theorem and Definition 1.3, for
+$\lambda$-almost every $v=(v_1,v_2)$ both conclusions below hold
+on one full-measure set. Write $\|x\|$ for distance to $\Z$.
+For every $(\theta_1,\theta_2)\in\R^2$,
+\[
+  \liminf_{|q|\to\infty}|q|\,
+     \|qv_1-\theta_1\|\,\|qv_2-\theta_2\|=0 .
+\]
+For every $\theta\in\R$,
+\[
+ \liminf_{\substack{(j,k)\in\Z^2\\ |jk|\to\infty}}
+        |jk|\,\|jv_1+kv_2-\theta\|=0 .
+\]
+The two-sided denominator and the product condition are part of
+these conclusions. The quantifier over shifts comes from the
+dense-orbit implication in~\cite{EFS}. It cannot be obtained by
+intersecting uncountably many fixed-shift full-measure sets.
+This concerns typical slopes for the specified invariant laws.
+It allows exceptional individual slopes with special shifts.
+
+
+\section*{AI-Assistance Disclosure}
+Proof exploration, manuscript drafting, multi-role internal mathematical auditing, verification scripting, and \LaTeX{} typesetting were conducted with AI assistance (OpenAI Astra 6.3). All theorems and proofs in this paper are unconditional and do not rely on numerical or symbolic computation; the accompanying verification archive is provided solely as an independent sanity check on finite identities and instances. Independent human peer review and formal historical priority remain unestablished.
+
+\begin{thebibliography}{9}
+\bibitem{EFS} M.~Einsiedler, L.~Fishman and U.~Shapira.
+\href{https://arxiv.org/pdf/0908.2350}{Diophantine approximations
+on fractals}. See Definition~1.3, Theorem~1.8 and the discussion
+of escape in Section~1.
+\bibitem{Shi} R.~Shi.
+\href{https://arxiv.org/abs/1103.1244v5}{Convergence of measures under
+diagonal actions on homogeneous spaces}. See Theorem~1.3,
+Remark~1.5 and Section~6.
+\bibitem{HM} R.~Howe and C.~Moore. Asymptotic properties of unitary
+representations. J.~Funct. Anal. 32 (1979), 72--96.
+\end{thebibliography}
+\end{document}
